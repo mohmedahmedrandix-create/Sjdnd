@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeModX - Neon Purple Mod Games Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Inter & Cairo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: {
+                            purple: '#a855f7',
+                            lavender: '#c084fc',
+                            violet: '#9333ea',
+                            magenta: '#d946ef',
+                            deepBg: '#06040d',
+                            navBg: '#0b0718',
+                            cardBg: '#120c24',
+                            cardBorder: '#2b1a4d',
+                            inputBg: '#180f30'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Ambient Radial Neon Purple Background Glows */
+        body {
+            background-color: #06040d;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 88% 15%, rgba(217, 70, 239, 0.10) 0%, transparent 36%),
+                radial-gradient(circle at 50% 85%, rgba(147, 51, 234, 0.12) 0%, transparent 45%);
+            background-attachment: fixed;
+        }
+
+        /* Custom Neon Purple Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06040d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2b1a4d;
+            border-radius: 9999px;
+            border: 1px solid rgba(168, 85, 247, 0.25);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.8);
+        }
+
+        /* Translucent Glassmorphism Header & Footer */
+        .glass-purple {
+            background: rgba(11, 7, 24, 0.90);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Neon Text Shadow */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.8), 0 0 22px rgba(147, 51, 234, 0.55);
+        }
+
+        .neon-title-glow {
+            text-shadow: 0 0 14px rgba(192, 132, 252, 0.45);
+        }
+
+        /* Full-Size Uncropped Promo Frame with Neon Purple Glow */
+        .promo-neon-frame {
+            border: 2px solid #a855f7;
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.45), 0 0 60px rgba(147, 51, 234, 0.2);
+            transition: box-shadow 0.35s ease;
+        }
+        .promo-neon-frame:hover {
+            box-shadow: 0 0 32px rgba(168, 85, 247, 0.65), 0 0 75px rgba(217, 70, 239, 0.28);
+        }
+
+        /* Neon Purple Gradient Button */
+        .btn-neon {
+            background: linear-gradient(135deg, #9333ea 0%, #a855f7 55%, #d946ef 100%);
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-neon:hover {
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.7), 0 0 36px rgba(217, 70, 239, 0.35);
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+        }
+        .btn-neon:active {
+            transform: translateY(0);
+        }
+
+        /* Game Card Hover Lift & Neon Border Glow */
+        .game-card {
+            background-color: #120c24;
+            border: 1px solid #2b1a4d;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: #a855f7;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.35), 0 12px 28px -10px rgba(147, 51, 234, 0.35);
+        }
+
+        /* Active Category Pill */
+        .category-btn {
+            background-color: #120c24;
+            border: 1px solid #2b1a4d;
+            transition: all 0.22s ease;
+        }
+        .category-btn:hover {
+            border-color: rgba(168, 85, 247, 0.7);
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.22);
+        }
+        .category-btn.active {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.28) 0%, rgba(168, 85, 247, 0.16) 100%);
+            border-color: #a855f7;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.45), inset 0 0 12px rgba(168, 85, 247, 0.18);
+        }
+        .category-btn.active i,
+        .category-btn.active span {
+            color: #c084fc;
+            text-shadow: 0 0 8px rgba(192, 132, 252, 0.7);
+        }
+
+        /* Subtle Neon Pulse Dot */
+        @keyframes neonPulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 8px #d946ef, 0 0 16px #a855f7; }
+            50% { opacity: 0.65; box-shadow: 0 0 4px #a855f7; }
+        }
+        .pulse-dot {
+            animation: neonPulse 2.2s ease-in-out infinite;
+        }
+
+        /* Toast Enter Animation */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(16px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .toast-enter {
+            animation: slideInUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Header Neon Bottom Glow */
+        .header-glow {
+            border-bottom: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: 0 4px 28px rgba(147, 51, 234, 0.18);
+        }
+
+        /* Progress Bar Neon Shimmer */
+        .progress-neon {
+            background: linear-gradient(90deg, #9333ea 0%, #a855f7 50%, #d946ef 100%);
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.75);
+        }
+    </style>
+</head>
+<body class="text-gray-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-neon-purple selection:text-white">
+
+    <!-- MAIN WRAPPER -->
+    <div>
+        <!-- STICKY GLASSMORPHIC NAVIGATION BAR -->
+        <header class="glass-purple header-glow sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+                <!-- LOGO -->
+                <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-black border border-purple-500/60 shadow-[0_0_15px_rgba(168,85,247,0.65)] p-1.5 flex items-center justify-center transition-all group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(168,85,247,0.9)] overflow-hidden">
+                        <img
+                            src="https://raw.githubusercontent.com/mohmedahmedrandix-create/Amr-musi/refs/heads/main/d8b93250-71e2-45c5-bc27-d64bafe291a8.webp"
+                            onerror="this.src='https://placehold.co/80x80/000000/a855f7?text=FMX'"
+                            alt="FreeModX Logo"
+                            class="w-full h-full object-contain rounded-lg"
+                        >
+                    </div>
+                    <div>
+                        <div class="flex items-center leading-none">
+                            <span class="text-2xl font-black tracking-tight text-white">FreeMod</span>
+                            <span class="text-2xl font-black tracking-tight text-neon-purple neon-text">X</span>
+                        </div>
+                        <p class="text-[10px] text-neon-lavender/80 mt-0.5 font-semibold tracking-widest uppercase flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-neon-magenta pulse-dot inline-block"></span>
+                            Mod Games Only
+                        </p>
+                    </div>
+                </a>
+
+                <!-- DESKTOP SEARCH BAR -->
+                <div class="flex-1 max-w-xl mx-4 relative hidden md:block">
+                    <div class="relative flex items-center">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 text-neon-lavender/70 text-sm"></i>
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search MOD games, features, genres..."
+                               class="w-full bg-neon-inputBg/90 text-gray-100 placeholder-purple-300/40 pl-11 pr-24 py-2.5 rounded-xl border border-neon-cardBorder focus:outline-none focus:border-neon-purple focus:shadow-[0_0_16px_rgba(168,85,247,0.3)] transition text-sm">
+                        <button onclick="handleSearch(document.getElementById('searchInput').value)" class="btn-neon absolute right-1.5 top-1.5 bottom-1.5 px-4 text-white font-bold rounded-lg text-xs flex items-center gap-1.5">
+                            Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NAV LINKS (GAMES ONLY - NO APPS) -->
+                <nav class="flex items-center gap-1 sm:gap-5 text-sm font-semibold">
+                    <button onclick="setTab('all')" data-nav="all" class="nav-link flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-neon-lavender py-1.5 px-2.5 rounded-lg transition hover:text-white">
+                        <i class="fa-solid fa-house text-base"></i>
+                        <span class="text-[11px] sm:text-sm">Home</span>
+                    </button>
+                    <a href="#games-section" onclick="setTab('all')" class="flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-gray-400 hover:text-neon-lavender py-1.5 px-2.5 rounded-lg transition">
+                        <i class="fa-solid fa-gamepad text-base"></i>
+                        <span class="text-[11px] sm:text-sm">Games</span>
+                    </a>
+                    <button onclick="setTab('saved')" data-nav="saved" class="nav-link relative flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-gray-400 hover:text-neon-lavender py-1.5 px-2.5 rounded-lg transition">
+                        <i class="fa-solid fa-heart text-base"></i>
+                        <span class="text-[11px] sm:text-sm">Saved</span>
+                        <span id="savedBadge" class="absolute -top-0.5 right-0 sm:-top-1 sm:-right-2 min-w-[18px] h-[18px] px-1 bg-gradient-to-r from-neon-violet to-neon-magenta text-white text-[10px] font-black rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(217,70,239,0.75)]">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- MOBILE SEARCH BAR -->
+            <div class="px-4 pb-3 md:hidden">
+                <div class="relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 text-neon-lavender/70 text-sm"></i>
+                    <input type="text" id="mobileSearchInput" oninput="handleSearch(this.value)" placeholder="Search MOD games..."
+                           class="w-full bg-neon-inputBg/90 text-gray-100 placeholder-purple-300/40 pl-11 pr-20 py-2.5 rounded-xl border border-neon-cardBorder focus:outline-none focus:border-neon-purple text-sm">
+                    <button onclick="handleSearch(document.getElementById('mobileSearchInput').value)" class="btn-neon absolute right-1.5 top-1.5 bottom-1.5 px-3.5 text-white font-bold rounded-lg text-xs">
+                        Go
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTAINER -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-9">
+
+            <!-- FULL-SIZE, UNCROPPED PROMOTIONAL ARTWORK (NO OVERLAYS) -->
+            <section aria-label="Promotional Banner" class="w-full">
+                <div class="promo-neon-frame w-full rounded-2xl overflow-hidden bg-neon-cardBg">
+                    <img
+                        src="https://raw.githubusercontent.com/mohmedahmedrandix-create/Diud/refs/heads/main/Gemini_Generated_Image_nk303xnk303xnk30.jpeg"
+                        onerror="this.src='https://placehold.co/1280x720/120c24/a855f7?text=FreeModX+Promo'"
+                        alt="FreeModX Promotional Artwork"
+                        class="w-full h-auto block object-contain"
+                    >
+                </div>
+            </section>
+
+            <!-- POPULAR MOD GAMES CATALOG SECTION -->
+            <section id="games-section" class="space-y-5 scroll-mt-24">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neon-cardBorder pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-neon-purple/15 border border-neon-purple/40 flex items-center justify-center text-neon-lavender text-xl shadow-[0_0_15px_rgba(168,85,247,0.25)]">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <h2 id="catalogTitle" class="text-xl sm:text-2xl font-extrabold text-white neon-title-glow">Popular Mod Games</h2>
+                            <p id="resultsCount" class="text-xs text-purple-200/60 mt-0.5">Showing 9 games</p>
+                        </div>
+                    </div>
+
+                    <!-- Section Filter Tabs -->
+                    <div class="flex items-center bg-neon-cardBg border border-neon-cardBorder p-1 rounded-xl self-start sm:self-auto">
+                        <button onclick="setTab('all')" data-tab="all" class="tab-btn btn-neon px-4 py-1.5 rounded-lg text-xs font-bold text-white">All Games</button>
+                        <button onclick="setTab('saved')" data-tab="saved" class="tab-btn px-4 py-1.5 rounded-lg text-xs font-bold transition text-gray-400 hover:text-neon-lavender flex items-center gap-1.5">
+                            <i class="fa-solid fa-heart"></i> Saved
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Games Grid Container -->
+                <div id="catalogContainer">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-16 glass-purple border-t border-neon-purple/35 py-10 shadow-[0_-4px_30px_rgba(147,51,234,0.12)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center md:text-left">
+                <div class="flex flex-col md:flex-row items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-neon-cardBg border border-neon-cardBorder flex items-center justify-center text-neon-purple text-lg shrink-0 shadow-[0_0_12px_rgba(168,85,247,0.2)]">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Safe Downloads</h4>
+                        <p class="text-[11px] text-purple-200/60">Tested &amp; virus-free APKs</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-neon-cardBg border border-neon-cardBorder flex items-center justify-center text-neon-purple text-lg shrink-0 shadow-[0_0_12px_rgba(168,85,247,0.2)]">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Regular Updates</h4>
+                        <p class="text-[11px] text-purple-200/60">Latest game mod versions</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-neon-cardBg border border-neon-cardBorder flex items-center justify-center text-neon-purple text-lg shrink-0 shadow-[0_0_12px_rgba(168,85,247,0.2)]">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Huge Collection</h4>
+                        <p class="text-[11px] text-purple-200/60">Top Android MOD games</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-neon-cardBg border border-neon-cardBorder flex items-center justify-center text-neon-purple text-lg shrink-0 shadow-[0_0_12px_rgba(168,85,247,0.2)]">
+                        <i class="fa-solid fa-infinity"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Always Free</h4>
+                        <p class="text-[11px] text-purple-200/60">No registration required</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-3 col-span-2 md:col-span-1">
+                    <div class="w-11 h-11 rounded-xl bg-black border border-purple-500/60 shadow-[0_0_15px_rgba(168,85,247,0.65)] p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                        <img
+                            src="https://raw.githubusercontent.com/mohmedahmedrandix-create/Amr-musi/refs/heads/main/d8b93250-71e2-45c5-bc27-d64bafe291a8.webp"
+                            onerror="this.src='https://placehold.co/80x80/000000/a855f7?text=FMX'"
+                            alt="FreeModX Logo"
+                            class="w-full h-full object-contain rounded-lg"
+                        >
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Mod Games Hub</h4>
+                        <p class="text-[11px] text-purple-200/60">100% Gaming Experience</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-neon-cardBorder flex flex-col sm:flex-row items-center justify-between text-xs text-purple-200/60 gap-4">
+                <p>&copy; 2026 <span class="text-white font-semibold">FreeMod</span><span class="text-neon-purple font-bold">X</span> — محمد أحمد شوقي. All rights reserved.</p>
+                <div class="flex gap-5">
+                    <a href="#" class="hover:text-neon-lavender transition">DMCA Disclaimer</a>
+                    <a href="#" class="hover:text-neon-lavender transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-neon-lavender transition">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DOWNLOAD MODAL -->
+    <div id="downloadModal" class="fixed inset-0 bg-[#04020a]/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-4" onclick="if(event.target === this) closeDownloadModal()">
+        <div class="bg-neon-cardBg border border-neon-purple/70 shadow-[0_0_40px_rgba(168,85,247,0.38)] rounded-2xl p-6 max-w-md w-full relative">
+            <!-- Close Button -->
+            <button onclick="closeDownloadModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-neon-purple/10 hover:bg-neon-purple/25 border border-neon-cardBorder text-purple-200 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Game Header -->
+            <div class="flex items-center gap-4 mb-5 pr-8">
+                <img id="modalAppImg" src="" onerror="this.src='https://placehold.co/80x80/180f30/c084fc?text=MOD'" class="w-16 h-16 rounded-xl object-cover border border-neon-purple/40 shadow-[0_0_14px_rgba(168,85,247,0.25)] shrink-0" alt="Game Icon">
+                <div class="min-w-0">
+                    <h3 id="modalAppName" class="text-lg font-extrabold text-white truncate">Game Name</h3>
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-purple-200/70 mt-0.5">
+                        <span id="modalAppVer">v1.0.0</span>
+                        <span>•</span>
+                        <span id="modalAppSize">120 MB</span>
+                        <span>•</span>
+                        <span class="text-fuchsia-300 font-semibold"><i class="fa-solid fa-star text-[10px]"></i> <span id="modalAppRating">4.8</span></span>
+                    </div>
+                    <span id="modalAppBadge" class="inline-block text-[10px] font-bold bg-neon-purple/20 text-neon-lavender border border-neon-purple/50 px-2 py-0.5 rounded mt-1.5 shadow-[0_0_10px_rgba(168,85,247,0.2)]">MOD Unlocked</span>
+                </div>
+            </div>
+
+            <!-- MOD Features & Security Check -->
+            <div class="bg-[#0b0718] p-4 rounded-xl border border-neon-cardBorder mb-5 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-white"><i class="fa-solid fa-wand-magic-sparkles text-neon-purple mr-1.5"></i> MOD Features</span>
+                    <span class="text-neon-lavender font-semibold flex items-center gap-1"><i class="fa-solid fa-shield-halved text-neon-magenta"></i> Virus-Free</span>
+                </div>
+                <p id="modalAppDesc" class="text-xs text-purple-100/80 leading-relaxed"></p>
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-neon-cardBorder/80 text-[11px] text-purple-200/70">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-neon-purple"></i> Safe &amp; Scanned</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-neon-magenta"></i> Fast Server</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-download text-neon-purple"></i> <span id="modalAppDownloads">1M+</span></span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-tag text-neon-magenta"></i> <span id="modalAppCategory">Action</span></span>
+                </div>
+            </div>
+
+            <!-- Animated Neon Purple Progress Bar -->
+            <div id="downloadProgressWrap" class="hidden mb-4 space-y-2">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                    <span id="downloadStatusText" class="text-neon-lavender flex items-center gap-1.5">
+                        <i class="fa-solid fa-spinner animate-spin text-neon-magenta"></i> Preparing APK file...
+                    </span>
+                    <span id="downloadPercent" class="text-white font-mono">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-[#06040d] rounded-full overflow-hidden border border-neon-purple/40">
+                    <div id="downloadProgressBar" class="h-full progress-neon rounded-full transition-all duration-150" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Download Action Button -->
+            <button onclick="startMockDownload()" id="startDownloadBtn" class="btn-neon w-full text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <i class="fa-solid fa-download"></i> Start APK Download
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- APPLICATION LOGIC (100% MOD GAMES ONLY) -->
+    <script>
+        // --- 1. MOD GAMES CATALOG (ZERO APPS / PROGRAMS) ---
+        const gamesCatalog = [];
+
+        // --- 2. STATE ---
+        let state = {
+            tab: 'all', // 'all' | 'saved'
+            search: '',
+            favorites: JSON.parse(localStorage.getItem('freemodx_favorites') || '[]')
+        };
+        let downloadInterval = null;
+
+        // --- 3. INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            updateSavedBadge();
+            renderCatalog();
+        });
+
+        // --- 4. FILTERING & NAVIGATION ---
+        function setTab(tabName) {
+            state.tab = tabName;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                if (active) {
+                    btn.classList.add('btn-neon', 'text-white');
+                    btn.classList.remove('text-gray-400', 'hover:text-neon-lavender');
+                } else {
+                    btn.classList.remove('btn-neon', 'text-white');
+                    btn.classList.add('text-gray-400', 'hover:text-neon-lavender');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const active = link.dataset.nav === tabName;
+                link.classList.toggle('text-neon-lavender', active);
+                link.classList.toggle('text-gray-400', !active);
+            });
+
+            renderCatalog();
+        }
+
+        function handleSearch(val) {
+            state.search = val.trim().toLowerCase();
+            const dInput = document.getElementById('searchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            if (dInput && dInput.value !== val) dInput.value = val;
+            if (mInput && mInput.value !== val) mInput.value = val;
+            renderCatalog();
+        }
+
+        function resetAllFilters() {
+            state.tab = 'all';
+            state.search = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            setTab('all');
+            showToast('Search cleared', 'info');
+        }
+
+        // --- 7. FAVORITES (LOCALSTORAGE) ---
+        function toggleFavorite(id, event) {
+            event.stopPropagation();
+            const idx = state.favorites.indexOf(id);
+            const game = gamesCatalog.find(g => g.id === id);
+            if (!game) return;
+            if (idx > -1) {
+                state.favorites.splice(idx, 1);
+                showToast(`Removed ${game.name} from Saved`, 'info');
+            } else {
+                state.favorites.push(id);
+                showToast(`Saved ${game.name} to Favorites`, 'success');
+            }
+            localStorage.setItem('freemodx_favorites', JSON.stringify(state.favorites));
+            updateSavedBadge();
+            renderCatalog();
+        }
+
+        function updateSavedBadge() {
+            const validCount = state.favorites.filter(id => gamesCatalog.some(g => g.id === id)).length;
+            document.getElementById('savedBadge').textContent = validCount;
+        }
+
+        // --- 8. RENDER GAME CARDS ---
+        function createCardHTML(game) {
+            const isFav = state.favorites.includes(game.id);
+            return `
+                <div class="game-card rounded-2xl p-4 flex flex-col justify-between relative group">
+                    <!-- Favorite Heart Button -->
+                    <button onclick="toggleFavorite('${game.id}', event)" title="${isFav ? 'Remove from saved' : 'Save to favorites'}"
+                            class="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg bg-[#0b0718]/90 border ${isFav ? 'border-neon-magenta/70 text-neon-magenta shadow-[0_0_12px_rgba(217,70,239,0.45)]' : 'border-neon-cardBorder text-purple-300/60 hover:border-neon-purple hover:text-neon-magenta'} flex items-center justify-center transition">
+                        <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart text-sm"></i>
+                    </button>
+
+                    <div class="flex items-start gap-3.5 pr-8">
+                        <img src="${game.icon}" onerror="this.src='${game.fallback}'" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-neon-purple/35 shadow-[0_0_12px_rgba(168,85,247,0.18)]" alt="${game.name}">
+                        <div class="space-y-1 min-w-0">
+                            <h3 class="font-bold text-white text-base truncate group-hover:text-neon-lavender transition">${game.name}</h3>
+                            <div class="flex items-center gap-2 text-[11px] text-purple-200/60">
+                                <span>${game.version}</span>
+                                <span>•</span>
+                                <span>${game.size}</span>
+                            </div>
+                            <div class="flex items-center gap-2 pt-0.5 text-[11px]">
+                                <span class="text-fuchsia-300 font-semibold"><i class="fa-solid fa-star text-[10px]"></i> ${game.rating}</span>
+                                <span class="text-purple-400/50">•</span>
+                                <span class="text-purple-200/70">${game.downloads}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 mt-3.5">
+                        <span class="text-[10px] font-bold bg-neon-purple/20 text-neon-lavender border border-neon-purple/50 px-2 py-0.5 rounded">MOD</span>
+                        <span class="text-[10px] font-bold bg-neon-magenta/15 text-fuchsia-300 border border-neon-magenta/40 px-2 py-0.5 rounded">${game.badge}</span>
+                        <span class="text-[10px] font-semibold bg-[#0b0718] text-purple-200/80 border border-neon-cardBorder px-2 py-0.5 rounded">${game.category}</span>
+                    </div>
+
+                    <button onclick="openDownloadModal('${game.id}')" class="btn-neon mt-4 w-full text-white font-bold py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download text-xs"></i> Download
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderCatalog() {
+            const container = document.getElementById('catalogContainer');
+            const titleEl = document.getElementById('catalogTitle');
+            const countEl = document.getElementById('resultsCount');
+
+            const filtered = gamesCatalog.filter(game => {
+                const matchesTab = state.tab === 'all' || state.favorites.includes(game.id);
+                const matchesSearch =
+                    !state.search ||
+                    game.name.toLowerCase().includes(state.search) ||
+                    game.badge.toLowerCase().includes(state.search) ||
+                    game.category.toLowerCase().includes(state.search);
+                return matchesTab && matchesSearch;
+            });
+
+            titleEl.textContent = state.tab === 'saved'
+                ? 'Your Saved Games'
+                : 'Popular Mod Games';
+            countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'game' : 'games'}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-neon-cardBg border border-neon-cardBorder rounded-2xl p-12 text-center space-y-3">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#0b0718] border border-neon-purple/40 flex items-center justify-center text-neon-purple text-2xl shadow-[0_0_20px_rgba(168,85,247,0.25)]">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">No games found</h3>
+                        <p class="text-xs text-purple-200/60 max-w-sm mx-auto">
+                            ${state.tab === 'saved' ? 'You have not saved any games yet. Tap the heart icon on any game card to bookmark it.' : 'Try adjusting your search query.'}
+                        </p>
+                        <button onclick="resetAllFilters()" class="btn-neon mt-2 inline-flex items-center gap-2 text-white font-bold px-4 py-2 rounded-xl text-xs">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${filtered.map(createCardHTML).join('')}
+                </div>
+            `;
+        }
+
+        // --- 9. DOWNLOAD MODAL ---
+        function openDownloadModal(id) {
+            const game = gamesCatalog.find(g => g.id === id);
+            if (!game) return;
+
+            document.getElementById('modalAppName').textContent = game.name;
+            document.getElementById('modalAppVer').textContent = game.version;
+            document.getElementById('modalAppSize').textContent = game.size;
+            document.getElementById('modalAppRating').textContent = game.rating;
+            document.getElementById('modalAppBadge').textContent = game.badge;
+            document.getElementById('modalAppDesc').textContent = game.desc;
+            document.getElementById('modalAppDownloads').textContent = game.downloads;
+            document.getElementById('modalAppCategory').textContent = game.category;
+            document.getElementById('modalAppImg').src = game.icon || game.fallback;
+
+            clearInterval(downloadInterval);
+            document.getElementById('downloadProgressWrap').classList.add('hidden');
+            document.getElementById('downloadProgressBar').style.width = '0%';
+            document.getElementById('downloadPercent').textContent = '0%';
+            document.getElementById('startDownloadBtn').classList.remove('hidden');
+
+            document.getElementById('downloadModal').classList.remove('hidden');
+        }
+
+        function closeDownloadModal() {
+            clearInterval(downloadInterval);
+            document.getElementById('downloadModal').classList.add('hidden');
+        }
+
+        function startMockDownload() {
+            const btn = document.getElementById('startDownloadBtn');
+            const wrap = document.getElementById('downloadProgressWrap');
+            const bar = document.getElementById('downloadProgressBar');
+            const pct = document.getElementById('downloadPercent');
+            const status = document.getElementById('downloadStatusText');
+            const gameName = document.getElementById('modalAppName').textContent;
+
+            btn.classList.add('hidden');
+            wrap.classList.remove('hidden');
+
+            let progress = 0;
+            downloadInterval = setInterval(() => {
+                progress += Math.floor(Math.random() * 14) + 6;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(downloadInterval);
+                    status.innerHTML = '<i class="fa-solid fa-circle-check text-neon-magenta"></i> Download Complete!';
+                    showToast(`${gameName} APK downloaded successfully!`, 'success');
+                    setTimeout(() => closeDownloadModal(), 1200);
+                } else {
+                    status.innerHTML = '<i class="fa-solid fa-spinner animate-spin text-neon-magenta"></i> Downloading APK...';
+                }
+                bar.style.width = `${progress}%`;
+                pct.textContent = `${progress}%`;
+            }, 180);
+        }
+
+        // --- 10. TOAST NOTIFICATIONS ---
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const icon = type === 'success' ? 'fa-circle-check text-neon-magenta' : 'fa-circle-info text-neon-lavender';
+            toast.className = 'toast-enter pointer-events-auto bg-neon-cardBg border border-neon-purple/70 shadow-[0_0_20px_rgba(168,85,247,0.4)] text-white px-4 py-3 rounded-xl flex items-center gap-2.5 text-xs font-semibold';
+            toast.innerHTML = `<i class="fa-solid ${icon} text-sm"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
